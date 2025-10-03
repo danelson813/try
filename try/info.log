@@ -1,1 +1,5 @@
-2025-10-02 23:26:24 | INFO | __init__:<module>:9 - Logger has started
+2025-10-03 15:11:33 | INFO | __init__:<module>:9 - Logger has started
+2025-10-03 15:11:34 | INFO | duckdb_viewer:<module>:7 - db_path is /Users/dannelson/Desktop/try/try/helpers/try.db
+2025-10-03 15:11:34 | INFO | dataframes:quack:13 - quack has started
+2025-10-03 15:11:34 | INFO | dataframes:quack:28 - about to print the test of duck
+2025-10-03 15:11:34 | INFO | duckdb_viewer:explore_duckdb:11 - explore_duckdb has started
