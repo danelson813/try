@@ -1,5 +1,5 @@
-from helpers.utils import quack, form_df
 from helpers.utils import get_soup, first_parse, second_parse
+from helpers.dataframes import quack, form_df
 
 url = "https://www.worldofbooks.com/collections/fiction-books"
 soup = get_soup(url)

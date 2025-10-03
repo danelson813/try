@@ -1,9 +1,6 @@
 import requests
-from pathlib import Path
 from fake_useragent import UserAgent
 from bs4 import BeautifulSoup as bs
-import pandas as pd
-import duckdb
 
 
 def get_soup(url):
@@ -34,27 +31,3 @@ def second_parse(books_: list):
         }
         results.append(result)
     return results
-
-
-def form_df(results_: list) -> pd.DataFrame:
-    df_books = pd.DataFrame(results_)
-    return df_books
-
-
-def quack(df: pd.DataFrame) -> None:
-    db_path = Path("data") / "try.db"
-
-    conn = duckdb.connect(db_path)
-    q = """
-        CREATE OR REPLACE TABLE books 
-        AS SELECT * FROM df;
-    """
-    conn.sql(q)
-    conn.commit()
-
-    # to check it
-    q2 = """
-        SELECT * FROM books;
-    """
-    df2 = conn.sql(q2).to_df()
-    print(df2.head())
