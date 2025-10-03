@@ -2,13 +2,13 @@ import requests
 from pathlib import Path
 from fake_useragent import UserAgent
 from bs4 import BeautifulSoup as bs
-import requests
 import pandas as pd
 import duckdb
 
+
 def get_soup(url):
     ua = UserAgent()
-    headers = {'user-agent': ua.random}
+    headers = {"user-agent": ua.random}
 
     page = requests.get(url, headers=headers)
     if page.status_code == 200:
@@ -19,9 +19,8 @@ def get_soup(url):
     return soup
 
 
-
 def first_parse(soup):
-    books = soup.find_all('div', class_='product')
+    books = soup.find_all("div", class_="product")
     return books
 
 
@@ -29,9 +28,9 @@ def second_parse(books_: list):
     results = []
     for item in books_:
         result = {
-            'title': item.find('img')['alt'],
-            'author': item.find('p').text[8:],
-            'link': 'https:'+item.find('img')['src']
+            "title": item.find("img")["alt"],
+            "author": item.find("p").text[8:],
+            "link": "https:" + item.find("img")["src"],
         }
         results.append(result)
     return results
@@ -43,7 +42,7 @@ def form_df(results_: list) -> pd.DataFrame:
 
 
 def quack(df: pd.DataFrame) -> None:
-    db_path = Path('data') / "try.db"
+    db_path = Path("data") / "try.db"
 
     conn = duckdb.connect(db_path)
     q = """

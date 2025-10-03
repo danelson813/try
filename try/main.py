@@ -1,5 +1,3 @@
-
-
 from helpers.utils import quack, form_df
 from helpers.utils import get_soup, first_parse, second_parse
 
